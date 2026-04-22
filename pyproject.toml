@@ -1,0 +1,40 @@
+[project]
+name = "zhihu-like-vault"
+version = "0.1.0"
+description = "Archive liked Zhihu answers and export them as an Obsidian-friendly Markdown vault."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12.3",
+    "jinja2>=3.1.4",
+    "lxml>=5.2.2",
+    "playwright>=1.45.0",
+    "pydantic>=2.8.2",
+    "pydantic-settings>=2.3.4",
+    "pyyaml>=6.0.2",
+    "rich>=13.7.1",
+    "typer>=0.12.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.2",
+    "ruff>=0.5.0",
+]
+
+[project.scripts]
+zhihu-capture = "zhihu_feed_capture.cli:main"
+
+[build-system]
+requires = ["setuptools>=70.0.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
